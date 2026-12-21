@@ -282,7 +282,7 @@ function finish(){
  $('#reason').replaceChildren(...lines);
  drawCard(r,tags);$('#out details').open=false;$('dl').innerHTML=answers.map(([k,v])=>'<dt>'+axis[k]+'</dt><dd>'+say(k,v)+'</dd>').join('');
  $('#alt').textContent=top.length===1?'今回の条件で一番合ったのはこの1品。':'同点の'+top.length+'品から1品を抽選したよ。';$('#saveHint').hidden=true;
- post='るみんに今日のおやつを相談したら「'+r.name+'」をおすすめされました！'+pic[r.cat]+'\n#るみんのおやつ相談室 #るみんゲームズ';$('#share').href='https://x.com/intent/post?text='+encodeURIComponent(post);window.scrollTo(0,0)
+ post='るみんに今日のおやつを相談したら「'+r.name+'」をおすすめされました！'+pic[r.cat]+'\n#るみんのおやつ相談室 #るみんみてみん';$('#share').href='https://x.com/intent/post?text='+encodeURIComponent(post);window.scrollTo(0,0)
 }
 btn('#back',()=>{answers.pop();render()});function restart(){answers=[];render();window.scrollTo(0,0)}
 btn('#reset',restart);btn('#again',restart);
