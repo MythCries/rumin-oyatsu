@@ -1,5 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>るみんのおやつ相談室</title>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>るみんのおやつ相談室</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
 <style>
@@ -53,7 +52,7 @@ font-size:clamp(14px,4vw,16px);font-weight:800;background:var(--surface);border:
 #card{width:100%;height:auto;aspect-ratio:1080/730;display:block;border-radius:var(--radius-md);margin:2px auto 5px;border:3px solid var(--candy);box-shadow:var(--shadow-sticker);background:var(--candy-soft)}
 #card.loading{visibility:hidden}
 #out p{margin:9px 0;font-size:15px;text-wrap:pretty}
-#out .line button{flex:1}
+#out .line .pill{flex:1;display:block;text-align:center;text-decoration:none}
 #out #reason{margin:18px 0 18px;line-height:1.65;font-weight:700;text-wrap:balance;line-break:strict}
 #reason span{display:block;text-wrap:balance}
 #reason span:first-child{font-size:18px;color:var(--pink-deep);font-weight:800}
@@ -65,7 +64,6 @@ summary{cursor:pointer;font-weight:800;color:var(--pink-deep);padding-block:6px}
 dl{display:grid;grid-template-columns:auto 1fr;text-align:left;gap:4px 14px;margin:8px 4px}
 dd{margin:0;font-weight:700}dt{color:var(--ink-muted)}
 #alt{font-weight:500;white-space:pre-line;color:var(--ink-muted)}
-#out textarea{width:100%;height:100px;font:inherit;font-size:16px;border:3px solid var(--line);border-radius:var(--radius-md);padding:8px}
 /* 雲で終える */
 .cloud{flex:none;height:48px;margin-top:10px;background:radial-gradient(circle at 50% 100%,var(--ground-lilac) 0 47px,transparent 48px) 0 0/144px 48px repeat-x,radial-gradient(circle at 50% 100%,var(--ground-lilac) 0 31px,transparent 32px) 72px 16px/144px 32px repeat-x}
 #scene{animation:enter .24s ease-out}@keyframes enter{from{opacity:.3;transform:translateY(5px)}}
@@ -84,7 +82,7 @@ dd{margin:0;font-weight:700}dt{color:var(--ink-muted)}
 
 <div class="bubble" aria-live="polite"><p class="hint" id="lead"></p><h2 id="prompt"></h2></div>
 <div class="opts"></div></div>
-<div id="out" hidden aria-live="polite"><img id="card" alt="今日のおすすめ" width="1080" height="730"><p id="reason"></p><div class="line"><button id="save" class="pill">画像を保存</button><button id="copy" class="pill sub">X投稿文をコピー</button></div><p id="saveHint" hidden>保存されないときは画像を長押し、または右クリックで保存してね。</p><textarea id="fallback" readonly hidden></textarea><button class="main pill sub" id="again">もう一度相談する</button><details><summary>今回の回答を振り返る</summary><dl></dl><div id="alt"></div></details></div>
+<div id="out" hidden aria-live="polite"><img id="card" alt="今日のおすすめ" width="1080" height="730"><p id="reason"></p><div class="line"><button id="save" class="pill">画像を保存</button><a id="share" class="pill sub" target="_blank" rel="noopener">Xに投稿する</a></div><p id="saveHint" hidden>保存されないときは画像を長押し、または右クリックで保存してね。</p><button class="main pill sub" id="again">もう一度相談する</button><details><summary>今回の回答を振り返る</summary><dl></dl><div id="alt"></div></details></div>
 <div class="line"><button class="plain" id="back">ひとつ戻る</button><div class="trail"></div><button class="plain" id="reset">最初から</button></div></div></div>
 </div></div>
 <div class="mini">非公式ファンゲーム</div></main>
@@ -283,13 +281,12 @@ function finish(){
  const lines=[intro,feature].map(text=>{const part=document.createElement('span');const cut=Math.max(0,text.length-6);const ending=document.createElement('strong');ending.textContent=text.slice(cut);part.append(text.slice(0,cut),ending);return part});
  $('#reason').replaceChildren(...lines);
  drawCard(r,tags);$('#out details').open=false;$('dl').innerHTML=answers.map(([k,v])=>'<dt>'+axis[k]+'</dt><dd>'+say(k,v)+'</dd>').join('');
- $('#alt').textContent=top.length===1?'今回の条件で一番合ったのはこの1品。':'同点の'+top.length+'品から1品を抽選したよ。';$('#copy').textContent='X投稿文をコピー';$('#fallback').hidden=true;$('#saveHint').hidden=true;
- post='るみんに今日のおやつを相談したら「'+r.name+'」をおすすめされました！'+pic[r.cat]+'\n#るみんのおやつ相談室 #るみんゲームズ';window.scrollTo(0,0)
+ $('#alt').textContent=top.length===1?'今回の条件で一番合ったのはこの1品。':'同点の'+top.length+'品から1品を抽選したよ。';$('#saveHint').hidden=true;
+ post='るみんに今日のおやつを相談したら「'+r.name+'」をおすすめされました！'+pic[r.cat]+'\n#るみんのおやつ相談室 #るみんゲームズ';$('#share').href='https://x.com/intent/post?text='+encodeURIComponent(post);window.scrollTo(0,0)
 }
 btn('#back',()=>{answers.pop();render()});function restart(){answers=[];render();window.scrollTo(0,0)}
 btn('#reset',restart);btn('#again',restart);
 btn('#save',()=>{if($('#save').disabled||!$('#card').src)return;let l=document.createElement('a');l.download='rumin-'+pick.id+'.png';l.href=$('#card').src;document.body.append(l);l.click();l.remove();$('#saveHint').hidden=false});
-btn('#copy',async()=>{let t=post;try{await navigator.clipboard.writeText(t);if(post===t)$('#copy').textContent='コピーしました'}catch{let f=$('#fallback');f.hidden=false;f.value=t;f.select()}});
 
 
 
